@@ -3,7 +3,7 @@ name: Keep Render Backend Alive
 on:
   schedule:
     # Runs every 14 minutes (Render free instances sleep after 15 minutes of inactivity)
-    - cron: '*/14 * * * *'
+    - cron: '0 8 * * *'
   workflow_dispatch:
 
 jobs:

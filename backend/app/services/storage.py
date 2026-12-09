@@ -67,6 +67,8 @@ async def _upload_to_supabase(object_path: str, content: bytes, content_type: st
 
 
 def ensure_upload_dirs() -> None:
+    if os.getenv("VERCEL") and settings.upload_dir.startswith("/app"):
+        settings.upload_dir = "/tmp/uploads"
     for sub in ("screenshots", "resume", "apk"):
         Path(settings.upload_dir, sub).mkdir(parents=True, exist_ok=True)
 

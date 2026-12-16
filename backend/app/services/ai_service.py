@@ -74,7 +74,8 @@ def _build_portfolio_grounding(db: Session) -> str:
         .order_by(Project.featured.desc(), Project.display_order.asc(), Project.created_at.desc())
         .all()
     )
-    resume = db.query(AssetRecord).filter(AssetRecord.asset_type == "resume").first()
+    swe_resume = db.query(AssetRecord).filter(AssetRecord.asset_type == "resume").first()
+    da_resume = db.query(AssetRecord).filter(AssetRecord.asset_type == "resume_da").first()
 
     sections: List[str] = []
 
@@ -112,10 +113,16 @@ def _build_portfolio_grounding(db: Session) -> str:
     else:
         sections.append("=== PORTFOLIO PROJECTS ===\nNo projects published yet.")
 
-    if resume and resume.extracted_text:
+    if swe_resume and swe_resume.extracted_text:
         sections.append(
-            "=== LATEST RESUME CONTENT ===\n"
-            f"{resume.extracted_text[:6000]}"
+            "=== SOFTWARE ENGINEER (SWE) RESUME CONTENT ===\n"
+            f"{swe_resume.extracted_text[:5000]}"
+        )
+
+    if da_resume and da_resume.extracted_text:
+        sections.append(
+            "=== DATA ANALYST RESUME CONTENT ===\n"
+            f"{da_resume.extracted_text[:5000]}"
         )
 
     return "\n\n".join(sections)

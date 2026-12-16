@@ -28,9 +28,9 @@ export async function fetchPortfolioSnapshot(): Promise<{
   const base = SERVER_API.replace(/\/$/, "");
 
   const [profileRes, projectsRes, assetsRes] = await Promise.all([
-    fetch(`${base}/api/profile`, { cache: "no-store" }).catch(() => null),
-    fetch(`${base}/api/projects`, { cache: "no-store" }).catch(() => null),
-    fetch(`${base}/api/assets/status`, { cache: "no-store" }).catch(() => null),
+    fetch(`${base}/api/profile`, { next: { revalidate: 60 } }).catch(() => null),
+    fetch(`${base}/api/projects`, { next: { revalidate: 60 } }).catch(() => null),
+    fetch(`${base}/api/assets/status`, { next: { revalidate: 60 } }).catch(() => null),
   ]);
 
   const fallbackProfile: Profile = {

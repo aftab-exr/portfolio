@@ -1,5 +1,6 @@
+import os
 from contextlib import asynccontextmanager
-from fastapi import Depends, FastAPI
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from app.auth import verify_owner
@@ -12,12 +13,13 @@ from app.services.storage import ensure_upload_dirs
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     ensure_upload_dirs()
-    Base.metadata.create_all(bind=engine)
-    db = SessionLocal()
-    try:
-        profile.get_or_seed_profile(db)
-    finally:
-        db.close()
+    if not os.getenv("VERCEL"):
+        Base.metadata.create_all(bind=engine)
+        db = SessionLocal()
+        try:
+            profile.get_or_seed_profile(db)
+        finally:
+            db.close()
     yield
 
 
@@ -38,6 +40,17 @@ app.add_middleware(
 
 ensure_upload_dirs()
 app.mount("/uploads", StaticFiles(directory=settings.upload_dir), name="uploads")
+
+@app.middleware("http")
+async def add_edge_cache_headers(request: Request, call_next):
+    response = await call_next(request)
+    if request.method == "GET" and request.url.path in {
+        "/api/profile",
+        "/api/projects",
+        "/api/assets/status",
+    }:
+        response.headers["Cache-Control"] = "public, s-maxage=60, stale-while-revalidate=300"
+    return response
 
 app.include_router(projects.router)
 app.include_router(assets.router)

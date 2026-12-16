@@ -254,6 +254,7 @@ export function PortfolioClient({ profile, projects, assets }: PortfolioClientPr
                             )}
                           </div>
                           <img
+                          decoding="async"
                             src={screenshotSrc}
                             alt={`${project.title} interface preview`}
                             className="aspect-[16/10] w-full object-cover object-top"

@@ -28,7 +28,7 @@ export interface Profile {
 }
 
 export interface AssetStatus {
-  asset_type: "resume" | "apk";
+  asset_type: "resume" | "resume_da" | "apk";
   available: boolean;
   original_filename: string | null;
   file_size_bytes: number | null;

@@ -30,10 +30,12 @@ export function PortfolioClient({ profile, projects, assets }: PortfolioClientPr
   const [chatOpen, setChatOpen] = useState(false);
 
   const apkAsset = assets.find((a) => a.asset_type === "apk" && a.available);
-  const resumeAsset = assets.find((a) => a.asset_type === "resume" && a.available);
+  const sweResumeAsset = assets.find((a) => a.asset_type === "resume" && a.available);
+  const daResumeAsset = assets.find((a) => a.asset_type === "resume_da" && a.available);
 
   const apkDownloadUrl = apkAsset ? resolveAssetUrl(apkAsset.download_url) : null;
-  const resumeDownloadUrl = resumeAsset ? resolveAssetUrl(resumeAsset.download_url) : null;
+  const sweResumeUrl = sweResumeAsset ? resolveAssetUrl(sweResumeAsset.download_url) : null;
+  const daResumeUrl = daResumeAsset ? resolveAssetUrl(daResumeAsset.download_url) : null;
 
   return (
     <div className="min-h-[100dvh] bg-white text-[#0D0D0F]">
@@ -83,22 +85,41 @@ export function PortfolioClient({ profile, projects, assets }: PortfolioClientPr
                   </a>
                 )}
 
-                {resumeDownloadUrl ? (
+                {sweResumeUrl && (
                   <a
-                    href={resumeDownloadUrl}
+                    href={sweResumeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 rounded-[8px] border-[1.5px] border-[#0D0D0F] bg-white px-5 py-3.5 text-sm font-semibold text-[#0D0D0F] transition-colors duration-200 hover:bg-[#F4F4F5] active:translate-y-[-1px]"
                   >
                     <FileText className="h-4 w-4" />
-                    <span>Resume PDF</span>
-                    {resumeAsset?.file_size_bytes && (
+                    <span>SWE Resume</span>
+                    {sweResumeAsset?.file_size_bytes && (
                       <span className="font-mono-tech text-xs text-[#52525B]">
-                        ({formatBytes(resumeAsset.file_size_bytes)})
+                        ({formatBytes(sweResumeAsset.file_size_bytes)})
                       </span>
                     )}
                   </a>
-                ) : (
+                )}
+
+                {daResumeUrl && (
+                  <a
+                    href={daResumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-[8px] border-[1.5px] border-[#0D0D0F] bg-white px-5 py-3.5 text-sm font-semibold text-[#0D0D0F] transition-colors duration-200 hover:bg-[#F4F4F5] active:translate-y-[-1px]"
+                  >
+                    <FileText className="h-4 w-4 text-[#2557D6]" />
+                    <span>Data Analyst Resume</span>
+                    {daResumeAsset?.file_size_bytes && (
+                      <span className="font-mono-tech text-xs text-[#52525B]">
+                        ({formatBytes(daResumeAsset.file_size_bytes)})
+                      </span>
+                    )}
+                  </a>
+                )}
+
+                {!sweResumeUrl && !daResumeUrl && (
                   <button
                     type="button"
                     onClick={() => setChatOpen(true)}
@@ -344,15 +365,27 @@ export function PortfolioClient({ profile, projects, assets }: PortfolioClientPr
                     <span>Ask About My Goals</span>
                   </button>
 
-                  {resumeDownloadUrl && (
+                  {sweResumeUrl && (
                     <a
-                      href={resumeDownloadUrl}
+                      href={sweResumeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 rounded-[8px] border-[1.5px] border-[#0D0D0F] bg-white px-5 py-3 text-sm font-semibold text-[#0D0D0F] transition-colors hover:bg-[#E4E4E7]/50"
                     >
                       <FileText className="h-4 w-4" />
-                      <span>Download Resume</span>
+                      <span>SWE Resume</span>
+                    </a>
+                  )}
+
+                  {daResumeUrl && (
+                    <a
+                      href={daResumeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-[8px] border-[1.5px] border-[#0D0D0F] bg-white px-5 py-3 text-sm font-semibold text-[#0D0D0F] transition-colors hover:bg-[#E4E4E7]/50"
+                    >
+                      <FileText className="h-4 w-4 text-[#2557D6]" />
+                      <span>Data Analyst Resume</span>
                     </a>
                   )}
                 </div>

@@ -38,7 +38,7 @@ def _build_status(db: Session, asset_type: str) -> AssetStatusOut:
 
 @router.get("/status", response_model=List[AssetStatusOut])
 def get_assets_status(db: Session = Depends(get_db)):
-    return [_build_status(db, "resume"), _build_status(db, "apk")]
+    return [_build_status(db, "resume"), _build_status(db, "resume_da"), _build_status(db, "apk")]
 
 
 @router.post("/resume", response_model=AssetStatusOut, dependencies=[Depends(verify_owner)])
@@ -89,6 +89,57 @@ def download_latest_resume(db: Session = Depends(get_db)):
         path=record.stored_path,
         media_type="application/pdf",
         filename=record.original_filename or "Resume.pdf",
+    )
+
+
+@router.post("/resume_da", response_model=AssetStatusOut, dependencies=[Depends(verify_owner)])
+async def upload_data_analyst_resume(
+    version_label: str = Form("latest"),
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    if not (file.filename or "").lower().endswith(".pdf"):
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Resume must be a .pdf file")
+
+    stored_path, size_bytes = await save_binary_asset(file, "resume", "resume_da_latest.pdf")
+    parsed_text = extract_pdf_text(stored_path)
+
+    record = db.query(AssetRecord).filter(AssetRecord.asset_type == "resume_da").first()
+    if not record:
+        record = AssetRecord(
+            asset_type="resume_da",
+            original_filename=file.filename or "data_analyst_resume.pdf",
+            stored_path=stored_path,
+            file_size_bytes=size_bytes,
+            version_label=version_label,
+            extracted_text=parsed_text,
+        )
+        db.add(record)
+    else:
+        record.original_filename = file.filename or "data_analyst_resume.pdf"
+        record.stored_path = stored_path
+        record.file_size_bytes = size_bytes
+        record.version_label = version_label
+        record.extracted_text = parsed_text
+
+    db.commit()
+    db.refresh(record)
+    return _build_status(db, "resume_da")
+
+
+@router.get("/resume_da/latest")
+def download_latest_data_analyst_resume(db: Session = Depends(get_db)):
+    record = db.query(AssetRecord).filter(AssetRecord.asset_type == "resume_da").first()
+    if not record or not _asset_exists(record.stored_path):
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Data Analyst resume not uploaded yet")
+
+    if record.stored_path.startswith(("http://", "https://")):
+        return RedirectResponse(url=record.stored_path, status_code=status.HTTP_307_TEMPORARY_REDIRECT)
+
+    return FileResponse(
+        path=record.stored_path,
+        media_type="application/pdf",
+        filename=record.original_filename or "Data_Analyst_Resume.pdf",
     )
 
 

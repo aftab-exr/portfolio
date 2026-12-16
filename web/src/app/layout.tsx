@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import SakuraBackdrop from "@/components/SakuraBackdrop";
+import SeasonalBackdrop from "@/components/SeasonalBackdrop";
 
 export const metadata: Metadata = {
   title: "Aaftab — Full-Stack AI Engineer & Data Analyst",
@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SakuraBackdrop />
+        <SeasonalBackdrop />
         {children}
       </body>
     </html>

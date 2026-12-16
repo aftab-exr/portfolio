@@ -38,7 +38,7 @@ export function PortfolioClient({ profile, projects, assets }: PortfolioClientPr
   const daResumeUrl = daResumeAsset ? resolveAssetUrl(daResumeAsset.download_url) : null;
 
   return (
-    <div className="min-h-[100dvh] bg-white text-[#0D0D0F]">
+    <div className="min-h-[100dvh] bg-transparent text-[#0D0D0F]">
       <Navbar name={profile.full_name} apkUrl={apkDownloadUrl} onOpenChat={() => setChatOpen(true)} />
 
       <main>

@@ -2,7 +2,8 @@
 
 @layer base {
   :root {
-    --surface-primary: #FFFFFF;
+    --surface-primary: #F5F9FF;
+    --season-glow: rgba(59, 130, 246, 0.09);
     --surface-subtle: #F7F7F8;
     --ink-primary: #0D0D0F;
     --ink-muted: #52525B;
@@ -23,6 +24,9 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    background-color: var(--surface-primary);
+    background-image: radial-gradient(ellipse 85% 45% at 50% 0%, var(--season-glow), transparent 70%);
+    transition: background-color 600ms ease;
   }
 }
 
@@ -46,58 +50,60 @@
 }
 
 
-@keyframes sakuraBranchSway {
-  0% {
-    transform: rotate(0deg) translateY(0px);
-  }
-  50% {
-    transform: rotate(-1.7deg) translateY(2px);
-  }
-  100% {
-    transform: rotate(1.3deg) translateY(-1px);
-  }
-}
-
-@keyframes sakuraPetalFall {
+/* seasonal-backdrop */
+@keyframes seasonalFloatFall {
   0% {
     opacity: 0;
-    transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.92);
+    transform: translate3d(0, -6vh, 0) rotate(0deg) scale(0.9);
   }
   10% {
-    opacity: 0.85;
+    opacity: 0.9;
   }
   50% {
-    transform: translate3d(calc(var(--drift-x, 50px) * 0.6), 50vh, 0)
+    transform: translate3d(calc(var(--drift-x, 56px) * 0.65), 50vh, 0)
       rotate(calc(var(--spin-deg, 320deg) * 0.5)) scale(1);
   }
   90% {
-    opacity: 0.75;
+    opacity: 0.82;
   }
   100% {
     opacity: 0;
-    transform: translate3d(var(--drift-x, 50px), 106vh, 0)
+    transform: translate3d(var(--drift-x, 56px), 106vh, 0)
       rotate(var(--spin-deg, 320deg)) scale(0.88);
   }
 }
 
-.sakura-branch-sway {
-  transform-origin: 96% 10%;
-  animation: sakuraBranchSway 7.5s ease-in-out infinite alternate;
-  will-change: transform;
+@keyframes seasonalRainStreak {
+  0% {
+    opacity: 0;
+    transform: translate3d(24px, -8vh, 0) rotate(14deg);
+  }
+  15% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-96px, 108vh, 0) rotate(14deg);
+  }
 }
 
-.sakura-petal {
+.seasonal-particle {
   position: absolute;
-  top: -24px;
-  animation-name: sakuraPetalFall;
+  top: -28px;
+  animation-name: seasonalFloatFall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sakura-branch-sway,
-  .sakura-petal {
-    animation: none !important;
-  }
+.seasonal-rain-drop {
+  position: absolute;
+  top: -36px;
+  animation-name: seasonalRainStreak;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
 }

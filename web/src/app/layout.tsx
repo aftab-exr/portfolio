@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import SakuraBackdrop from "@/components/SakuraBackdrop";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Full-Stack & AI Systems Engineer",
+  title: "Aaftab — Full-Stack AI Engineer & Data Analyst",
   description:
     "Selected software systems, native Android release, live resume, and AI portfolio concierge.",
 };
@@ -14,7 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SakuraBackdrop />
+        {children}
+      </body>
     </html>
   );
 }
